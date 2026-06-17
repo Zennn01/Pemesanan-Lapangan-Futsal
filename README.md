@@ -1,6 +1,6 @@
 # Booking Lapangan Futsal
 
-Booking Lapangan Futsal adalah aplikasi web berbasis Laravel untuk membantu pelanggan melihat jadwal kosong, melakukan booking lapangan, memilih metode pembayaran, dan mendapatkan bukti booking. Project ini juga menyediakan halaman admin sederhana untuk memantau dan mengelola data booking.
+Booking Lapangan Futsal adalah aplikasi web berbasis Laravel untuk membantu pelanggan melihat jadwal kosong, melakukan booking lapangan, memilih metode pembayaran, dan mendapatkan bukti booking. Projek ini menggunakan Laravel 13 sebagai framework utama dan MySQL sebagai database.
 
 ## Tampilan Home
 
@@ -33,6 +33,7 @@ Pastikan perangkat sudah memiliki:
 - PHP 8.3 atau lebih baru
 - Composer
 - Node.js dan npm
+- MySQL Server
 - MySQL extension untuk PHP
 
 ## Cara Install
@@ -40,8 +41,8 @@ Pastikan perangkat sudah memiliki:
 Clone repository:
 
 ```bash
-git clone <url-repository>
-cd Booking-Lapangan
+git clone https://github.com/Zennn01/Pemesanan-Lapangan-Futsal.git
+cd Pemesanan-Lapangan-Futsal
 ```
 
 Install dependency PHP:
@@ -62,16 +63,23 @@ Salin file environment:
 cp .env.example .env
 ```
 
+Konfigurasi database MySQL di file `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=pemesanan_futsal
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Pastikan MySQL server sudah berjalan dan database `pemesanan_futsal` sudah dibuat.
+
 Generate application key:
 
 ```bash
 php artisan key:generate
-```
-
-Buat file database SQLite:
-
-```bash
-touch database/database.sqlite
 ```
 
 Jalankan migration:
@@ -127,4 +135,4 @@ Script tersebut akan menginstall dependency, menyiapkan `.env`, generate key, me
 
 ## Catatan
 
-Default database menggunakan SQLite sesuai konfigurasi `.env.example`. Jika ingin memakai MySQL atau database lain, ubah konfigurasi `DB_CONNECTION`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` pada file `.env`.
+Project ini menggunakan **MySQL** sebagai database. Pastikan MySQL Server sudah terinstall dan berjalan sebelum menjalankan migration. Anda dapat mengubah konfigurasi database di file `.env` sesuai dengan setting MySQL Anda (host, port, username, password, dan nama database).
