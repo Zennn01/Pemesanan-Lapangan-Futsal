@@ -22,7 +22,7 @@ Booking Lapangan Futsal adalah aplikasi web berbasis Laravel untuk membantu pela
 
 - PHP 8.3
 - Laravel 13
-- SQLite
+- MySQL
 - Vite
 - Tailwind CSS
 
@@ -33,7 +33,7 @@ Pastikan perangkat sudah memiliki:
 - PHP 8.3 atau lebih baru
 - Composer
 - Node.js dan npm
-- SQLite extension untuk PHP
+- MySQL extension untuk PHP
 
 ## Cara Install
 
